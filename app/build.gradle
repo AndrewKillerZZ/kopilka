@@ -6,12 +6,11 @@ android {
         applicationId "ru.kopilka.app"
         minSdk 24
         targetSdk 34
-        versionCode 1
-        versionName "1.0"
+        versionCode 3
+        versionName "2.0"
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
 }
-dependencies { implementation 'com.yandex.android:mobileads:7.12.0' }
