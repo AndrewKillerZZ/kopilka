@@ -11,6 +11,7 @@ import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.lang.reflect.Constructor;
@@ -76,19 +77,19 @@ public class MainActivity extends Activity {
 
         LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
-        column.setBackgroundColor(0xFF1B1E6B);
+        column.setBackgroundColor(0xFF151852);
 
         web = new WebView(this);
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true);
         web.getSettings().setAllowFileAccess(true);
         web.getSettings().setMediaPlaybackRequiresUserGesture(false);
-        web.setBackgroundColor(0xFF1B1E6B);
+        web.setBackgroundColor(0xFF151852);
         web.addJavascriptInterface(new Bridge(), "AndroidAds");
         web.setWebViewClient(new WebViewClient() {
             @Override public void onPageFinished(WebView v, String url) {
                 pageReady = true;
-                h.postDelayed(new Runnable() { @Override public void run() { hideSplash(); } }, 450);
+                h.postDelayed(new Runnable() { @Override public void run() { hideSplash(); } }, 400);
             }
         });
         column.addView(web, new LinearLayout.LayoutParams(-1, 0, 1f));
@@ -116,16 +117,25 @@ public class MainActivity extends Activity {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setGravity(Gravity.CENTER);
-        TextView pig = new TextView(this);
-        pig.setText("🐷");
-        pig.setTextSize(52);
-        pig.setGravity(Gravity.CENTER);
+        int res = getResources().getIdentifier("app_icon", "drawable", getPackageName());
+        if (res != 0) {
+            ImageView logo = new ImageView(this);
+            logo.setImageResource(res);
+            LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(dp(150), dp(150));
+            ip.gravity = Gravity.CENTER;
+            box.addView(logo, ip);
+        } else {
+            TextView pig = new TextView(this);
+            pig.setText("🐷");
+            pig.setTextSize(52);
+            pig.setGravity(Gravity.CENTER);
+            box.addView(pig);
+        }
         TextView name = new TextView(this);
         name.setText("Копилка-Хрюндель");
         name.setTextSize(22);
         name.setTextColor(0xFF8A5A2B);
         name.setGravity(Gravity.CENTER);
-        box.addView(pig);
         box.addView(name);
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-2, -2);
         lp.gravity = Gravity.CENTER;
@@ -280,4 +290,4 @@ public class MainActivity extends Activity {
             h.post(new Runnable() { @Override public void run() { showRewarded(); } });
         }
     }
-}
+                   }
