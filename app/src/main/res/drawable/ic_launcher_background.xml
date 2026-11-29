@@ -13,5 +13,4 @@
     </aapt:attr>
   </path>
   <path android:pathData="M0,108 L0,52 L62,108 Z" android:fillColor="#FF7C3AED" android:fillAlpha="0.55"/>
-  <path android:pathData="M108,0 L108,42 L68,0 Z" android:fillColor="#FF60A5FA" android:fillAlpha="0.40"/>
 </vector>
