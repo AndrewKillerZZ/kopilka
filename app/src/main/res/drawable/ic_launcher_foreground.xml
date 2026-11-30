@@ -1,5 +1,12 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-  <item android:width="78dp" android:height="78dp" android:gravity="center">
-    <bitmap android:src="@drawable/app_icon" android:gravity="fill" android:antialias="true"/>
+  <item>
+    <inset android:drawable="@drawable/ic_launcher_frame"
+        android:insetLeft="12%" android:insetTop="12%"
+        android:insetRight="12%" android:insetBottom="12%"/>
+  </item>
+  <item>
+    <inset android:drawable="@drawable/app_icon"
+        android:insetLeft="16%" android:insetTop="16%"
+        android:insetRight="16%" android:insetBottom="16%"/>
   </item>
 </layer-list>
